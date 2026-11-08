@@ -1,0 +1,10 @@
+# 私人散件 / 本机相关
+99_桌面散件_20261024/
+*.lnk
+*.bat.bak
+# Python 缓存
+__pycache__/
+*.py[cod]
+# 系统
+.DS_Store
+Thumbs.db
