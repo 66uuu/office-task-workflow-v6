@@ -487,6 +487,7 @@ def _now():
 
 def set_batch(project, batch, level, name=''):
     """登记批次号；已存在不同批次时拒绝覆盖。"""
+    level = level or 'L3'  # --level 省略时的兜底（与历史默认一致）
     info = _paths(project)['info']
     os.makedirs(os.path.dirname(info), exist_ok=True)
     old = _read(info)
@@ -511,6 +512,17 @@ def _batch_of(project):
     text = _read(_paths(project)['info'])
     m = re.search(r'(?m)^\s*[-*]?\s*批次号[:：]\s*([^\s|]+)', text)
     return m.group(1) if m else ''
+
+
+def _detect_level(project):
+    """从批次信息读任务级别；读不到返回 L3（与历史默认一致）。
+
+    v10 修复：原先 --level 默认 L3，L2 批次跑 --archive 会被强查 G4/G6，
+    与 LEVEL_GATES 的 L2 定义（G0-G3+G5）矛盾，导致 L2 被迫填用不上的卡。
+    """
+    text = _read(_paths(project)['info'])
+    m = re.search(r'(?m)^\s*[-*]?\s*任务级别[:：]\s*(L[123])', text)
+    return m.group(1) if m else 'L3'
 
 
 def _current_state(project):
@@ -704,7 +716,8 @@ def show_timeline(project, limit=20):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project', help='项目成果目录')
-    ap.add_argument('--level', default='L3', choices=['L1', 'L2', 'L3'])
+    ap.add_argument('--level', default=None, choices=['L1', 'L2', 'L3'],
+                    help='检查级别；省略时自动读批次信息的任务级别，读不到才按 L3')
     ap.add_argument('--gate', default='', help='只查指定门，如 G1')
     ap.add_argument('--init', action='store_true', help='生成阶段门骨架文件')
     ap.add_argument('--archive', action='store_true', help='通过后归档到知识库')
@@ -737,11 +750,17 @@ def main():
         return record_defect(a.project, a.defect, a.at, a.note)
 
     if a.init:
-        return run_init(a.project, a.level)
+        return run_init(a.project, a.level or 'L3')
 
     if not os.path.isdir(a.project):
         print('FAIL  项目目录不存在：%s' % a.project)
         return 1
+
+    # v10 修复：--level 省略时自动读批次信息级别（原默认 L3 会把 L2 批次
+    # 的 --archive 强查成七卡，与 LEVEL_GATES 的 L2 定义矛盾）
+    if a.level is None:
+        a.level = _detect_level(a.project)
+        print('（级别自动探测：%s%s）' % (a.level, '，来自批次信息' if a.level else ''))
 
     wanted = [a.gate.upper()] if a.gate else LEVEL_GATES[a.level]
     total_bad = 0

@@ -28,7 +28,7 @@ REQUIRED_FILES = [
     '14_缺陷代码与良率台账_v7.md', '15_变更控制ECN与回滚_v7.md',
     '16_生产线看板_v7.md', '17_工厂化生产线升级策划与落地记录_v7.md',
     '18_盲检与红队提示词_v8.md', '19_任务规格与验收用例_v8.md',
-    '20_工作流v8升级说明.md', 'workflow.spec.json',
+    '20_工作流v8升级说明.md', '25_门禁格式速查卡_v10.md', 'workflow.spec.json',
     '09_工具脚本/gate.py', '09_工具脚本/quality_ledger.py',
     '09_工具脚本/trace_seal.py', '09_工具脚本/check_deliverable.py',
     '09_工具脚本/check_acceptance.py', '09_工具脚本/selftest.py',
