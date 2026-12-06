@@ -1,0 +1,22 @@
+name: workflow-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install optional document deps
+        run: python -m pip install --quiet python-docx openpyxl python-pptx
+      - name: Verify spec/doc consistency
+        run: python "09_工具脚本/verify_workflow.py" --check
+      - name: Run regression self-test
+        run: python "09_工具脚本/selftest.py"
+      - name: Content eval self-check
+        run: python "09_工具脚本/content_eval.py" "07_能力边界与已知限制.md" --min-score 0
