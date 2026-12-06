@@ -32,3 +32,8 @@
 - verify_workflow：33 通过 / 0 失败
 - selftest：52 通过 / 0 失败
 - content_eval 区分度：完整报告 86 分，空话样本 12 分
+
+### 许可与协作（2026-12-06）
+- 采用 MIT License，新增 LICENSE。
+- 新增 CONTRIBUTING.md 与 SECURITY.md。
+- README 明确许可范围：第三方引用内容不在 MIT 授权内。
