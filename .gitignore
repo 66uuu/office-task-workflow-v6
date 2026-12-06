@@ -2,6 +2,9 @@
 99_桌面散件_20261024/
 *.lnk
 *.bat.bak
+# 成品目录（技能包不存成品）
+办公任务成果/
+.uploads/
 # Python 缓存
 __pycache__/
 *.py[cod]

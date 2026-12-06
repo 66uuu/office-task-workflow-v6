@@ -1,8 +1,8 @@
 {
   "schema": "office-workflow-spec/v1",
   "name": "通用办公任务工作流",
-  "version": "v8.1",
-  "updated": "2026-11-08",
+  "version": "11.1.0",
+  "updated": "2026-12-06",
   "source_of_truth": "workflow.spec.json",
   "note": "本文件是机器可读的唯一事实源：级别、阶段门、工序、状态机、缺陷码、阈值。文档与脚本必须与它一致，用 verify_workflow.py --check 校验漂移。",
   "levels": {
